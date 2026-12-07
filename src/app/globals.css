@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #09090D;
+    color: #F8F8FF;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: #8B5CF6;
+    color: #F8F8FF;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #15151D;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A38;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8B5CF6;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px #15151D inset;
+    -webkit-text-fill-color: #F8F8FF;
+    caret-color: #F8F8FF;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-violet text-white font-semibold px-6 py-3 rounded-xl
+           hover:bg-violet-dark active:scale-95
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100
+           focus:outline-none focus:ring-2 focus:ring-violet focus:ring-offset-2 focus:ring-offset-surface-1;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-3 text-text-primary font-semibold px-6 py-3 rounded-xl
+           border border-border
+           hover:bg-surface-4 active:scale-95
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-violet focus:ring-offset-2 focus:ring-offset-surface-1;
+  }
+
+  .btn-ghost {
+    @apply text-text-secondary font-medium px-4 py-2 rounded-lg
+           hover:text-text-primary hover:bg-surface-3
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-violet focus:ring-offset-2 focus:ring-offset-surface-1;
+  }
+
+  .btn-danger {
+    @apply bg-error text-white font-semibold px-6 py-3 rounded-xl
+           hover:bg-red-600 active:scale-95
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-error focus:ring-offset-2 focus:ring-offset-surface-1;
+  }
+
+  .input-field {
+    @apply w-full bg-surface-3 border border-border rounded-xl
+           px-4 py-3 text-text-primary placeholder-text-muted
+           focus:outline-none focus:border-violet focus:ring-1 focus:ring-violet
+           transition-colors duration-200;
+  }
+
+  .input-error {
+    @apply border-error focus:border-error focus:ring-error;
+  }
+
+  .card {
+    @apply bg-surface-2 border border-border rounded-2xl p-6;
+  }
+
+  .card-sm {
+    @apply bg-surface-2 border border-border rounded-xl p-4;
+  }
+
+  .label {
+    @apply text-sm font-medium text-text-secondary mb-1.5 block;
+  }
+
+  .error-text {
+    @apply text-sm text-error mt-1.5;
+  }
+
+  .success-text {
+    @apply text-sm text-success mt-1.5;
+  }
+
+  .gradient-violet {
+    background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  }
+
+  .gradient-surface {
+    background: linear-gradient(180deg, #15151D 0%, #09090D 100%);
+  }
+
+  .glow-violet {
+    box-shadow: 0 0 24px rgba(139, 92, 246, 0.3);
+  }
+
+  .divider {
+    @apply border-t border-border my-6;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-online {
+    @apply bg-success/20 text-success;
+  }
+
+  .badge-offline {
+    @apply bg-surface-3 text-text-muted;
+  }
+
+  .badge-away {
+    @apply bg-warning/20 text-warning;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #F8F8FF 0%, #A78BFA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+    }
