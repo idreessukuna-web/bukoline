@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useForm } from 'react-hook-form'
@@ -15,7 +15,7 @@ const loginSchema = z.object({
 
 type LoginForm = z.infer<typeof loginSchema>
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const redirect = searchParams.get('redirect') || '/dashboard'
@@ -57,7 +57,6 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen bg-surface-1 flex flex-col items-center justify-center px-4 py-12">
       <div className="w-full max-w-md animate-slide-up">
-        {/* Logo */}
         <div className="flex flex-col items-center mb-8">
           <div className="w-14 h-14 rounded-2xl gradient-violet glow-violet flex items-center justify-center mb-4">
             <span className="text-white font-bold text-2xl">B</span>
@@ -66,17 +65,14 @@ export default function LoginPage() {
           <p className="text-text-secondary text-sm mt-1">Sign in to your Bukoline account</p>
         </div>
 
-        {/* Card */}
         <div className="card">
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-            {/* Server error */}
             {serverError && (
               <div className="bg-error/10 border border-error/30 rounded-xl px-4 py-3">
                 <p className="text-error text-sm">{serverError}</p>
               </div>
             )}
 
-            {/* Email */}
             <div>
               <label htmlFor="email" className="label">Email address</label>
               <input
@@ -92,7 +88,6 @@ export default function LoginPage() {
               )}
             </div>
 
-            {/* Password */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label htmlFor="password" className="label mb-0">Password</label>
@@ -116,7 +111,6 @@ export default function LoginPage() {
               )}
             </div>
 
-            {/* Submit */}
             <button
               type="submit"
               disabled={loading}
@@ -141,5 +135,13 @@ export default function LoginPage() {
         </p>
       </div>
     </main>
+  )
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginContent />
+    </Suspense>
   )
 }
